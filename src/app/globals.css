@@ -1,0 +1,589 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    /* framer-motion useScroll measures against <html>; it must not be position: static. */
+    position: relative;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-size: 16px;
+  }
+
+  body {
+    margin: 0;
+    color: #000;
+    background: #fff;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #000;
+    color: #fff;
+  }
+
+  /* Lenis drives scrolling; native smooth scroll would fight its programmatic jumps. */
+  html.lenis {
+    scroll-behavior: auto;
+  }
+
+  /* Hide scrollbar like Cuberto */
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Cuberto ripple button */
+@layer components {
+  .cb-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 1.25rem 2.5rem;
+    border: 1px solid currentColor;
+    border-radius: 1000px;
+    font-size: 1rem;
+    line-height: 1;
+    text-decoration: none;
+    transition: transform 0.3s;
+    cursor: pointer;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+  }
+
+  .cb-btn:hover {
+    transform: scaleX(1.02);
+    transition: transform 0.6s cubic-bezier(0.34, 5.56, 0.64, 1);
+  }
+
+  .cb-btn .cb-btn-ripple {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    overflow: hidden;
+    border-radius: inherit;
+  }
+
+  .cb-btn .cb-btn-ripple span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: translateY(101%);
+    background: currentColor;
+    border-radius: 50% 50% 0 0;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0, 1), border-radius 0.5s cubic-bezier(0.4, 0, 0, 1);
+  }
+
+  .cb-btn:hover .cb-btn-ripple span {
+    border-radius: 0;
+    transform: translateY(0);
+    transition-duration: 0.5s, 0.9s;
+  }
+
+  .cb-btn .cb-btn-text {
+    position: relative;
+    z-index: 2;
+    display: block;
+    overflow: hidden;
+  }
+
+  .cb-btn .cb-btn-text span {
+    display: block;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .cb-btn .cb-btn-text span::after {
+    content: attr(data-text);
+    display: block;
+    position: absolute;
+    top: 110%;
+    left: 0;
+  }
+
+  .cb-btn:hover .cb-btn-text span {
+    transform: translateY(-110%);
+  }
+
+  /* Inverse variant (on dark bg) */
+  .cb-btn.-inverse {
+    color: #fff;
+    border-color: #fff;
+  }
+
+  .cb-btn.-inverse .cb-btn-text span::after {
+    color: #000;
+  }
+
+  /* Filled variant */
+  .cb-btn.-filled {
+    background: #000;
+    color: #fff;
+    border-color: #000;
+  }
+
+  .cb-btn.-filled .cb-btn-text span::after {
+    color: #000;
+  }
+
+  .cb-btn.-lg {
+    padding: 1.5rem 3.5rem;
+    font-size: 1.125rem;
+  }
+
+  .cb-btn.-xl {
+    padding: 1rem 2rem;
+    font-weight: 300;
+    font-size: 3rem;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 768px) {
+    .cb-btn.-xl {
+      padding: 1.125rem 3rem;
+      font-size: 7.5rem;
+    }
+  }
+}
+
+/* ==========================================================================
+   HEXALINKS BRAND SYSTEM
+   Design tokens for the redesigned Home + Contact surfaces.
+   Every colour used by those pages resolves through this block — swapping in
+   a different brand palette means editing only the variables below.
+   ========================================================================== */
+
+@layer base {
+  :root {
+    /* Surfaces — white page, faint cool tint for alternating bands. */
+    --background: #ffffff;
+    --background-secondary: #F7F7F5;
+    --surface: #ffffff;
+    --surface-elevated: #F1F0EC;
+
+    /* Type */
+    --text-primary: #242424;
+    --text-secondary: #5E5E5E;
+    --text-tertiary: #8C8C8C;
+
+    /* Brand — Hexalinks red + gold, from the logo (truck red, HEXA gold).
+       On white, --brand-primary is ~4.9:1 (fills, large type, graphics) and
+       --brand-primary-deep is ~6.9:1 (links, small text, solid buttons).
+       Gold (--brand-primary-soft) is for washes, fills and highlights only —
+       never as text on white. */
+    --brand-primary: #E51B23;      /* logo red */
+    --brand-primary-soft: #FFC400; /* logo gold */
+    --brand-primary-deep: #B5121B; /* deep red */
+    --brand-gold: #FFC400;
+    --brand-gold-deep: #E69A00;
+    --brand-secondary: #B5121B;
+    --brand-accent: #E51B23;
+
+    /* Semantic status colour, deliberately outside the brand family. */
+    --danger: #c8322f;
+
+    /* Lines */
+    --border: rgba(36,36,36, 0.10);
+    --border-strong: rgba(36,36,36, 0.22);
+    --glow: rgba(229,27,35, 0.30);
+
+    /* Motion */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Scoped to `main` on purpose: the shared footer and mobile menu also carry
+     data-surface="dark", and matching those would darken the legacy light pages
+     (/about, /blog, /projects, /services) too. Only a dark <main> repaints the
+     document shell — which is what fills the overscroll area above and below. */
+  body:has(main[data-surface="brand"]) {
+    background: #ffffff;
+    color: #242424;
+  }
+
+  body:has(main[data-surface="brand"]) ::selection {
+    background-color: var(--brand-primary);
+    color: #ffffff;
+  }
+
+  /* Visible, on-brand focus ring for keyboard users across the dark surfaces. */
+  [data-surface="brand"] :focus-visible,
+  [data-nav-theme="brand"] :focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Native controls inside the dark shell */
+  [data-surface="brand"] select option {
+    background: #ffffff;
+    color: #242424;
+  }
+
+  [data-surface="brand"] input:-webkit-autofill,
+  [data-surface="brand"] textarea:-webkit-autofill {
+    -webkit-text-fill-color: #242424;
+    -webkit-box-shadow: 0 0 0 1000px #F7F7F5 inset;
+    caret-color: #242424;
+  }
+}
+
+@layer utilities {
+  /* Fine film grain — kills banding on the large gradients. */
+  .nx-noise::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.02;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Fades a full-bleed decorative layer out toward its top edge, so a section
+     background never lands as a visible horizontal seam. */
+  .nx-fade-top {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%);
+    mask-image: linear-gradient(to bottom, transparent, #000 22%);
+  }
+
+  .nx-grid-lines {
+    background-image:
+      linear-gradient(to right, rgba(181,18,27, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(181,18,27, 0.055) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  .nx-gradient-text {
+    /* Spans the full width of the element so a highlighted word reads as one
+       deliberate colour sweep, not a fade that starts mid-letter. */
+    background: linear-gradient(100deg, #B5121B 0%, #EE3B1F 40%, #E51B23 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Fades a scrolling strip out at both edges. */
+  .nx-edge-fade {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .nx-hairline {
+    border-color: var(--border);
+  }
+}
+
+@layer components {
+  /* --- Primary pill CTA -------------------------------------------------- */
+  .nx-cta {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    padding: 1rem 1.75rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    text-decoration: none;
+    overflow: hidden;
+    isolation: isolate;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: color 0.45s var(--ease-out-expo), border-color 0.45s var(--ease-out-expo);
+  }
+
+  .nx-cta > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Sweeping fill that rises from the bottom on hover. */
+  .nx-cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    transform: translateY(101%);
+    border-radius: 50% 50% 0 0;
+    transition: transform 0.55s var(--ease-out-expo), border-radius 0.55s var(--ease-out-expo);
+  }
+
+  .nx-cta:hover::before,
+  .nx-cta:focus-visible::before {
+    transform: translateY(0);
+    border-radius: 0;
+  }
+
+  .nx-cta--solid {
+    background: var(--brand-primary-deep);
+    color: #ffffff;
+  }
+  .nx-cta--solid::before {
+    background: var(--brand-primary);
+  }
+  .nx-cta--solid:hover,
+  .nx-cta--solid:focus-visible {
+    color: #ffffff;
+  }
+
+  .nx-cta--outline {
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+  .nx-cta--outline::before {
+    background: var(--text-primary);
+  }
+  .nx-cta--outline:hover,
+  .nx-cta--outline:focus-visible {
+    color: #ffffff;
+    border-color: var(--text-primary);
+  }
+
+  .nx-cta--lg {
+    padding: 1.1875rem 2.25rem;
+    font-size: 1rem;
+  }
+
+  /* --- Arrow that travels on hover -------------------------------------- */
+  .nx-arrow {
+    display: inline-block;
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+  .group:hover .nx-arrow,
+  .nx-cta:hover .nx-arrow {
+    transform: translate3d(0.2em, -0.2em, 0);
+  }
+
+  /* --- Card with a gradient hairline that lights up on hover ------------- */
+  .nx-card {
+    position: relative;
+    border-radius: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(36,36,36, 0.04), 0 12px 32px -20px rgba(36,36,36, 0.22);
+    overflow: hidden;
+    transition: border-color 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo),
+      background-color 0.6s var(--ease-out-expo);
+  }
+
+  .nx-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(140deg, var(--brand-primary), transparent 45%, transparent 60%, var(--brand-gold));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease-out-expo);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .nx-card:hover::before,
+  .nx-card:focus-within::before {
+    opacity: 1;
+  }
+
+  /* --- Underline that wipes in from the left ---------------------------- */
+  .nx-underline {
+    position: relative;
+  }
+  .nx-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.55s var(--ease-out-expo);
+  }
+  .nx-underline:hover::after,
+  .nx-underline:focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+
+/* ==========================================================================
+   ADMIN PANEL
+   Frosted glass over the light liquid surface — every panel stays readable.
+   ========================================================================== */
+@layer components {
+  .nx-glass {
+    background: rgba(255, 255, 255, 0.78);
+    -webkit-backdrop-filter: blur(22px) saturate(1.35);
+    backdrop-filter: blur(22px) saturate(1.35);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 1px 2px rgba(36,36,36, 0.04),
+      0 24px 60px -32px rgba(181,18,27, 0.35);
+  }
+
+  /* Liquid crystal: clear glass that refracts the liquid behind it, with an
+     edge highlight, a sheen, and a soft light that follows the pointer
+     (--mx / --my set by the component). */
+  .nx-crystal {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(140deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.12) 55%, rgba(255, 255, 255, 0.26) 100%);
+    -webkit-backdrop-filter: blur(7px) saturate(1.9) brightness(1.06);
+    backdrop-filter: blur(7px) saturate(1.9) brightness(1.06);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.35),
+      inset 0 0 40px rgba(255, 255, 255, 0.22),
+      0 30px 80px -40px rgba(181,18,27, 0.5);
+  }
+  .nx-crystal::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      radial-gradient(420px circle at var(--mx, 30%) var(--my, 0%), rgba(255, 255, 255, 0.55), transparent 55%),
+      linear-gradient(115deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0) 70%, rgba(255,196,0, 0.18) 100%);
+  }
+  .nx-crystal::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255,196,0, 0.35) 40%, rgba(255, 255, 255, 0.1) 60%, rgba(229,27,35, 0.45));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+
+  .nx-glass-strong {
+    background: rgba(255, 255, 255, 0.92);
+    -webkit-backdrop-filter: blur(26px) saturate(1.4);
+    backdrop-filter: blur(26px) saturate(1.4);
+    border: 1px solid rgba(36,36,36, 0.06);
+    box-shadow: 0 30px 80px -40px rgba(36,36,36, 0.45);
+  }
+}
+
+/* ==========================================================================
+   HERO ENTRANCE
+   Page openers animate in with CSS from the first paint, so the headline and
+   lead (the LCP element) never wait for JavaScript. They start at opacity
+   0.01 rather than 0 so the browser counts them as painted. Delay per element
+   via --nx-delay.
+   ========================================================================== */
+@keyframes nx-rise {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* A headline line rising out of its overflow-hidden mask. */
+@keyframes nx-line-rise {
+  from {
+    opacity: 0.01;
+    transform: translate3d(-1.5%, 112%, 0);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.nx-rise {
+  animation: nx-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--nx-delay, 0s) both;
+}
+
+.nx-line-rise {
+  animation: nx-line-rise 1.05s cubic-bezier(0.16, 1, 0.3, 1) var(--nx-delay, 0s) both;
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   Strip every decorative animation while leaving state changes legible.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* No entrance at all: the global rule below would keep the delay, leaving text hidden meanwhile. */
+  .nx-rise,
+  .nx-line-rise {
+    animation: none;
+  }
+
+  /* Scroll reveals (framer-motion, marked data-reveal) render already visible — the server HTML
+     starts them hidden, and nothing should wait for a scroll to appear. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .nx-cta::before {
+    transform: translateY(0);
+    border-radius: 0;
+    opacity: 0;
+  }
+  .nx-cta:hover::before,
+  .nx-cta:focus-visible::before {
+    opacity: 1;
+  }
+}
